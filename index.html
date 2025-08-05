@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Tools by Hilman</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      background-color: #0d0d1a;
+      color: #fff;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+    }
+
+    h1 {
+      text-align: center;
+      color: #ff0033;
+      text-shadow: 0 0 10px #ff0033;
+      margin-bottom: 30px;
+    }
+
+    .btn-main {
+      background-color: #1a1a40;
+      border: 2px solid #00bfff;
+      color: #00ffff;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 10px 0;
+      width: 100%;
+      max-width: 300px;
+      font-size: 16px;
+      font-weight: bold;
+      text-align: center;
+      box-shadow: 0 0 10px #00bfff60;
+      cursor: pointer;
+    }
+
+    .btn-main:hover {
+      background-color: #002244;
+    }
+
+    .access-box {
+      margin-top: 10px;
+      background: #111;
+      padding: 15px;
+      border-radius: 8px;
+      width: 100%;
+      max-width: 300px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 0 10px #00bfff80;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      background-color: #1f1f3f;
+      color: #00ffff;
+      border: 1px solid #00ffff;
+      border-radius: 5px;
+      text-align: center;
+    }
+
+    .submit-btn {
+      margin-top: 10px;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      background: #003366;
+      color: #00ffff;
+      font-weight: bold;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .error {
+      color: red;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    .wa-link {
+      margin-top: 8px;
+    }
+
+    .wa-link a {
+      color: #00ffcc;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>TOOLS BY HILMAN</h1>
+
+  <!-- Tombol utama -->
+  <button class="btn-main" onclick="toggleBox('tempBox')">[ TEMP MAIL ]</button>
+  <div id="tempBox" class="access-box">
+    <input type="password" id="tempCode" placeholder="Kode Akses">
+    <button class="submit-btn" onclick="checkCode('temp')">Submit</button>
+    <div class="error" id="tempError"></div>
+    <div class="wa-link" id="tempWA">
+      <a href="https://wa.me/6283825753500?text=Halo%20Admin%2C%20minta%20akses%20TEMP%20MAIL" target="_blank">Hubungi Admin</a>
+    </div>
+  </div>
+
+  <button class="btn-main" onclick="toggleBox('fbBox')">[ CREATE FB APK ]</button>
+  <div id="fbBox" class="access-box">
+    <input type="password" id="fbCode" placeholder="Kode Akses">
+    <button class="submit-btn" onclick="checkCode('fb')">Submit</button>
+    <div class="error" id="fbError"></div>
+    <div class="wa-link" id="fbWA">
+      <a href="https://wa.me/6283825753500?text=Halo%20Admin%2C%20mau%20beli%20akses%20CREATE%20FB%20APK" target="_blank">Hubungi Admin</a>
+    </div>
+  </div>
+
+  <button class="btn-main" onclick="window.open('https://wa.me/6283825753500?text=Halo%20saya%20tertarik%20jadi%20developer%20atau%20beli%20tools', '_blank')">[ DEVELOPER / WA ]</button>
+
+  <script>
+    const kodeAkses = "hilman123"; // Ganti sesuai kebutuhan
+
+    function toggleBox(id) {
+      const box = document.getElementById(id);
+      box.style.display = (box.style.display === "flex") ? "none" : "flex";
+    }
+
+    function checkCode(type) {
+      const input = document.getElementById(type + "Code").value;
+      const errorDiv = document.getElementById(type + "Error");
+      const waDiv = document.getElementById(type + "WA");
+
+      if (input === kodeAkses) {
+        alert("Akses diterima untuk " + (type === "temp" ? "TEMP MAIL" : "CREATE FB APK"));
+        // Ganti ini dengan redirect jika perlu
+      } else {
+        errorDiv.textContent = "Kode salah! Hubungi Admin.";
+        waDiv.style.display = "block";
+      }
+    }
+  </script>
+
+</body>
+</html>
